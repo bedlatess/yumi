@@ -1,0 +1,123 @@
+{
+  "app": {
+    "title": "Yumi 状态",
+    "loading": "加载中...",
+    "error": "加载失败",
+    "retry": "重试"
+  },
+  "header": {
+    "cards": "卡片",
+    "list": "列表",
+    "brand": "Yumi",
+    "subtitle": "服务器监控",
+    "online": "在线",
+    "offline": "离线",
+    "total": "总计",
+    "connection": "连接",
+    "connected": "已连接",
+    "disconnected": "已断开",
+    "reconnecting": "重连中",
+    "theme": {
+      "dark": "深色模式",
+      "light": "浅色模式"
+    }
+  },
+  "stats": {
+    "total": "总计",
+    "online": "在线",
+    "offline": "离线"
+  },
+  "filter": {
+    "searchPlaceholder": "搜索节点名称、主机名或标签...",
+    "all": "全部",
+    "online": "在线",
+    "offline": "离线"
+  },
+  "card": {
+    "os": "系统",
+    "arch": "架构",
+    "uptime": "运行时间",
+    "group": "分组",
+    "cpu": "CPU",
+    "mem": "内存",
+    "disk": "磁盘",
+    "net": "网络",
+    "latency": "延时"
+  },
+  "detail": {
+    "systemInfo": "系统信息",
+    "resources": "资源",
+    "network": "网络",
+    "status": "状态",
+    "hostname": "主机名",
+    "os": "操作系统",
+    "architecture": "架构",
+    "region": "地区",
+    "group": "分组",
+    "tags": "标签",
+    "cpu": "CPU",
+    "memory": "内存",
+    "disk": "磁盘",
+    "loadAvg": "系统负载",
+    "download": "下载",
+    "upload": "上传",
+    "totalDown": "总下载",
+    "totalUp": "总上传",
+    "lastUpdated": "最后更新",
+    "online": "在线",
+    "offline": "离线",
+    "load": "负载",
+    "ping": "Ping",
+    "noMetrics": "暂无数据",
+    "noNetwork": "暂无网络数据",
+    "collecting": "数据采集中...",
+    "noPingTargets": "暂无 Ping 监控目标",
+    "noPingTargetsHint": "请在管理后台添加 Ping 目标",
+    "noPingData": "暂无 Ping 数据",
+    "noPingDataHint": "该节点的 Ping 结果将在探针下次检测后出现",
+    "latestLatency": "最新延迟",
+    "lastProbe": "最后探测",
+    "probePending": "等待探测",
+    "unreachable": "无法连接到该目标",
+    "lossFull": "100% 丢包 — 所有 Ping 尝试均失败",
+    "lossHint": "请检查目标主机是否在线且可达",
+    "operational": "运行正常",
+    "unreachableStatus": "不可达",
+    "sourceCount_one": "{{count}} 个源",
+    "sourceCount_other": "{{count}} 个源",
+    "latencyHistory": "延迟历史",
+    "medLatency": "ms 中位",
+    "min": "最小",
+    "max": "最大",
+    "packetLoss": "丢包",
+    "networkTraffic": "网络流量",
+    "cpuUsage": "CPU 使用率",
+    "memoryUsage": "内存使用率",
+    "cancel": "关闭"
+  },
+  "list": {
+    "name": "名称",
+    "os": "系统",
+    "cpu": "CPU",
+    "ram": "内存",
+    "disk": "磁盘",
+    "network": "网络",
+    "group": "分组",
+    "uptime": "运行时间"
+  },
+  "footer": {
+    "poweredBy": "由 Yumi 驱动",
+    "lastUpdate": "最后更新"
+  },
+  "empty": {
+    "title": "没有在线节点",
+    "description": "等待监控探针上线中，部署探针后即可开始监控。"
+  },
+  "error": {
+    "title": "连接失败",
+    "retry": "重新连接"
+  },
+  "announcement": {
+    "close": "关闭"
+  }
+}

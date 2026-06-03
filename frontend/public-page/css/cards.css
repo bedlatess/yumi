@@ -1,0 +1,36 @@
+/* ══════════════════════════════════════════════════════════════
+   Yumi Public Status — Cards Layout (Commander HUD)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Cards grid layout */
+.layout-cards .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1rem;
+}
+
+/* Status pill glow for online cards */
+.layout-cards .status-pill.online {
+  box-shadow: 0 0 12px var(--success-bg);
+}
+
+/* Card detail animation */
+.layout-cards .agent-detail {
+  animation: detail-slide-in 0.25s ease;
+}
+
+/* Hide scanner effect from list/globe overrides */
+.layout-cards .scanner-effect {
+  display: block;
+}
+
+/* Data grid in cards layout */
+.layout-cards .data-grid {
+  display: grid;
+}
+
+/* Compact layout for smaller screens */
+@media (max-width: 768px) {
+  .layout-cards .grid { grid-template-columns: 1fr; }
+  .layout-cards .card-footer { flex-direction: column; gap: 0.15rem; }
+}

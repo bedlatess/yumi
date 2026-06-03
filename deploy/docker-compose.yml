@@ -1,0 +1,62 @@
+services:
+  server:
+    build:
+      context: ../backend/server
+      dockerfile: ../../deploy/Dockerfile.server
+    image: yumi-server:local
+    container_name: yumi-server
+    ports:
+      - "8080:8080"
+    environment:
+      YUMI_SERVER_PORT: "8080"
+      YUMI_DB_PATH: /data/yumi.db
+      YUMI_JWT_SECRET: change-this-to-a-strong-random-secret
+      YUMI_ALLOW_ORIGINS: "*"
+    volumes:
+      - yumi-data:/data
+      - yumi-themes:/opt/yumi/themes
+    restart: unless-stopped
+    networks:
+      - yumi-net
+
+  agent-a:
+    build:
+      context: ../backend/agent
+      dockerfile: ../../deploy/Dockerfile.agent
+    image: yumi-agent:local
+    container_name: yumi-agent-a
+    environment:
+      YUMI_SERVER_URLS: ws://server:8080/ws/agent
+      YUMI_TOKEN: ym_your_full_token_here
+      YUMI_AGENT_NAME: agent-docker-a
+      YUMI_INTERVAL: "5"
+    depends_on:
+      - server
+    restart: unless-stopped
+    networks:
+      - yumi-net
+
+  agent-b:
+    build:
+      context: ../backend/agent
+      dockerfile: ../../deploy/Dockerfile.agent
+    image: yumi-agent:local
+    container_name: yumi-agent-b
+    environment:
+      YUMI_SERVER_URLS: ws://server:8080/ws/agent,ws://server-backup:8080/ws/agent
+      YUMI_TOKEN: ym_your_full_token_here
+      YUMI_AGENT_NAME: agent-docker-b-broadcast
+      YUMI_INTERVAL: "5"
+    depends_on:
+      - server
+    restart: unless-stopped
+    networks:
+      - yumi-net
+
+volumes:
+  yumi-data:
+  yumi-themes:
+
+networks:
+  yumi-net:
+    driver: bridge

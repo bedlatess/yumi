@@ -1,0 +1,123 @@
+{
+  "app": {
+    "title": "Yumi Status",
+    "loading": "Loading...",
+    "error": "Failed to load",
+    "retry": "Retry"
+  },
+  "header": {
+    "cards": "Cards",
+    "list": "List",
+    "brand": "Yumi",
+    "subtitle": "Server Monitoring",
+    "online": "Online",
+    "offline": "Offline",
+    "total": "Total",
+    "connection": "Connection",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "reconnecting": "Reconnecting",
+    "theme": {
+      "dark": "Dark Mode",
+      "light": "Light Mode"
+    }
+  },
+  "stats": {
+    "total": "Total",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "filter": {
+    "searchPlaceholder": "Search by name, hostname, or tag...",
+    "all": "All",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "card": {
+    "os": "OS",
+    "arch": "Architecture",
+    "uptime": "Uptime",
+    "group": "Group",
+    "cpu": "CPU",
+    "mem": "Memory",
+    "disk": "Disk",
+    "net": "Network",
+    "latency": "Latency"
+  },
+  "detail": {
+    "systemInfo": "System Info",
+    "resources": "Resources",
+    "network": "Network",
+    "status": "Status",
+    "hostname": "Hostname",
+    "os": "Operating System",
+    "architecture": "Architecture",
+    "region": "Region",
+    "group": "Group",
+    "tags": "Tags",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "disk": "Disk",
+    "loadAvg": "System Load",
+    "download": "Download",
+    "upload": "Upload",
+    "totalDown": "Total Download",
+    "totalUp": "Total Upload",
+    "lastUpdated": "Last Updated",
+    "online": "Online",
+    "offline": "Offline",
+    "load": "Load",
+    "ping": "Ping",
+    "noMetrics": "No metrics available",
+    "noNetwork": "No network data",
+    "collecting": "Collecting data...",
+    "noPingTargets": "No ping targets configured",
+    "noPingTargetsHint": "Add targets in the Admin Dashboard",
+    "noPingData": "No ping data collected yet",
+    "noPingDataHint": "This node's ping results appear after the agent's next probe.",
+    "latestLatency": "Latest Latency",
+    "lastProbe": "Last Probe",
+    "probePending": "Pending Probe",
+    "unreachable": "Unable to reach this target",
+    "lossFull": "100% Packet Loss — All ping attempts failed",
+    "lossHint": "Check if the target host is online and reachable",
+    "operational": "Operational",
+    "unreachableStatus": "Unreachable",
+    "sourceCount_one": "{{count}} source",
+    "sourceCount_other": "{{count}} sources",
+    "latencyHistory": "Latency History",
+    "medLatency": "ms median",
+    "min": "Min",
+    "max": "Max",
+    "packetLoss": "Packet Loss",
+    "networkTraffic": "Network Traffic",
+    "cpuUsage": "CPU Usage",
+    "memoryUsage": "Memory Usage",
+    "cancel": "Close"
+  },
+  "list": {
+    "name": "Name",
+    "os": "OS",
+    "cpu": "CPU",
+    "ram": "Memory",
+    "disk": "Disk",
+    "network": "Network",
+    "group": "Group",
+    "uptime": "Uptime"
+  },
+  "footer": {
+    "poweredBy": "Powered by Yumi",
+    "lastUpdate": "Last Update"
+  },
+  "empty": {
+    "title": "No Agents Online",
+    "description": "Waiting for monitoring agents to come online. Deploy an agent to begin tracking."
+  },
+  "error": {
+    "title": "Connection Error",
+    "retry": "Retry Connection"
+  },
+  "announcement": {
+    "close": "Close"
+  }
+}

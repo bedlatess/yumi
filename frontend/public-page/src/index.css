@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════
+   Yumi Public Status — Glass Dashboard Theme v2
+   ══════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --bg-base: oklch(0.06 0.012 250);
+    --bg-glass: oklch(0.12 0.015 255 / 45%);
+    --bg-glass-elevated: oklch(0.15 0.018 255 / 65%);
+    --accent: oklch(0.65 0.15 230);
+    --accent-dim: oklch(0.50 0.10 230 / 60%);
+    --accent-glow: oklch(0.65 0.15 230 / 18%);
+    --success: oklch(0.74 0.15 152);
+    --success-bg: oklch(0.74 0.15 152 / 10%);
+    --warning: oklch(0.78 0.12 80);
+    --warning-bg: oklch(0.78 0.12 80 / 10%);
+    --danger: oklch(0.62 0.18 22);
+    --danger-bg: oklch(0.62 0.18 22 / 10%);
+    --text-primary: oklch(0.94 0.006 245);
+    --text-secondary: oklch(0.72 0.012 250);
+    --text-tertiary: oklch(0.52 0.018 255);
+    --border: oklch(0.35 0.02 255 / 35%);
+    --border-subtle: oklch(0.24 0.015 255 / 25%);
+    /* gauge & bar colors — dark HUD */
+    --bar-track: oklch(0.22 0.015 255 / 30%);
+    --bar-track-border: oklch(0.28 0.018 255 / 25%);
+    --bar-cpu: oklch(0.65 0.15 230);
+    --bar-mem: oklch(0.74 0.15 152);
+    --bar-disk: oklch(0.78 0.12 80);
+    --chip-bg: oklch(1 0 0 / 4%);
+    --chip-border: oklch(1 0 0 / 6%);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+    --font-display: 'Orbitron', ui-monospace, monospace;
+  }
+
+  body.light {
+    --bg-base: oklch(0.96 0.003 252);
+    --bg-glass: oklch(1 0 0 / 90%);
+    --bg-glass-elevated: oklch(1 0 0 / 97%);
+    --accent: oklch(0.46 0.11 242);
+    --accent-dim: oklch(0.46 0.11 242 / 40%);
+    --accent-glow: oklch(0.46 0.11 242 / 0%);
+    --success: oklch(0.44 0.11 150);
+    --success-bg: oklch(0.44 0.11 150 / 6%);
+    --warning: oklch(0.50 0.10 75);
+    --warning-bg: oklch(0.50 0.10 75 / 6%);
+    --danger: oklch(0.48 0.14 22);
+    --danger-bg: oklch(0.48 0.14 22 / 6%);
+    --text-primary: oklch(0.18 0.005 255);
+    --text-secondary: oklch(0.38 0.006 255);
+    --text-tertiary: oklch(0.52 0.006 255);
+    --border: oklch(0.84 0.004 255 / 55%);
+    --border-subtle: oklch(0.90 0.003 255 / 50%);
+    /* gauge & bar colors — clean industrial */
+    --bar-track: oklch(0.92 0.002 255);
+    --bar-track-border: oklch(0.88 0.003 255 / 70%);
+    --bar-cpu: oklch(0.46 0.11 242);
+    --bar-mem: oklch(0.44 0.11 150);
+    --bar-disk: oklch(0.50 0.10 75);
+    --chip-bg: oklch(0.96 0.002 255);
+    --chip-border: oklch(0.90 0.003 255 / 70%);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root { position: relative; z-index: 1; }
+}
+
+@layer base {
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: oklch(0.32 0.02 255 / 35%); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: oklch(0.42 0.02 255 / 50%); }
+  ::selection { background: oklch(0.65 0.15 230 / 22%); color: var(--text-primary); }
+}
+
+/* ── Glass ── */
+@layer components {
+  .glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--border-subtle);
+  }
+  .glass-strong {
+    background: var(--bg-glass-elevated);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--border);
+  }
+}
+
+/* ── Card radial glow (dark only) ── */
+@layer components {
+  .card-glow {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 20%, var(--accent-glow), transparent 60%);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  body.light .card-glow::before {
+    opacity: 0;
+  }
+}
+
+/* ── Skeleton ── */
+@layer components {
+  .skeleton {
+    background: linear-gradient(90deg, oklch(0.22 0.015 255 / 0%), oklch(0.32 0.02 255 / 22%), oklch(0.22 0.015 255 / 0%));
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Card enter stagger ── */
+@layer components {
+  .card-enter {
+    animation: cardEnter 0.4s ease-out forwards;
+    opacity: 0;
+  }
+  .card-enter:nth-child(1) { animation-delay: 0.03s; }
+  .card-enter:nth-child(2) { animation-delay: 0.07s; }
+  .card-enter:nth-child(3) { animation-delay: 0.11s; }
+  .card-enter:nth-child(4) { animation-delay: 0.15s; }
+  .card-enter:nth-child(5) { animation-delay: 0.19s; }
+  .card-enter:nth-child(6) { animation-delay: 0.23s; }
+}
+
+@keyframes cardEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

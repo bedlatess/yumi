@@ -1,0 +1,14 @@
+FROM golang:1.22-alpine AS builder
+
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w -extldflags '-static'" -o /out/yumi-agent .
+
+FROM alpine:3.20
+RUN addgroup -S yumi && adduser -S -G yumi yumi
+WORKDIR /app
+COPY --from=builder /out/yumi-agent /usr/local/bin/yumi-agent
+USER yumi
+CMD ["/usr/local/bin/yumi-agent"]

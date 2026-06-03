@@ -1,0 +1,19 @@
+[Unit]
+Description=Yumi Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/yumi
+ExecStart=/opt/yumi/yumi-agent
+Environment="YUMI_SERVER_URLS=ws://YOUR_MASTER_IP:8080/ws/agent"
+Environment="YUMI_TOKEN=ym_your_full_token_here"
+Environment="YUMI_AGENT_NAME=%H"
+Environment="YUMI_INTERVAL=5"
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
